@@ -1,0 +1,41 @@
+name: ExamVeda Daily Gujarati Quiz
+
+on:
+  schedule:
+    # 7:00 AM, 1:00 PM, 7:00 PM IST (01:30, 07:30, 13:30 UTC)
+    - cron: '30 1,7,13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  post-quiz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync chats & post Gujarati quiz
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_IDS: ${{ secrets.TELEGRAM_CHAT_IDS }}
+          PLAY_STORE_URL: https://play.google.com/store/apps/details?id=com.examveda.gdconstable
+          QUIZ_COUNT: '3'
+        run: |
+          python3 telegram_daily_quiz_bot.py --count "$QUIZ_COUNT"
+
+      - name: Save updated state (posted_ids & chats)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add telegram_bot_state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update quiz bot state [skip ci]"
+            git push
+          fi

@@ -1,0 +1,31 @@
+{
+  "posted_ids": [
+    "APP-GUJ-2026-0170",
+    "APP-GUJ-2026-0751",
+    "APP-MATH-2026-0402",
+    "APP-REAS-NEW-0019",
+    "GPRB-QA-2026-0079",
+    "GPRB-QA-2026-0633",
+    "GPRB-RD-2026-0025"
+  ],
+  "chats": {
+    "8457854194": {
+      "id": "8457854194",
+      "type": "private",
+      "title": "R",
+      "username": "",
+      "active": true,
+      "updated_at": "2026-12-12T12:08:46"
+    },
+    "-1005800333190": {
+      "id": "-1005800333190",
+      "type": "supergroup",
+      "title": "Gujarat police prep (ExamVedaX)",
+      "username": "",
+      "active": true,
+      "updated_at": "2026-12-12T12:08:46"
+    }
+  },
+  "last_update_id": 406954723,
+  "last_daily_post_slots": []
+}
