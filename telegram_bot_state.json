@@ -14,11 +14,14 @@
     "APP-MATH-2026-0659",
     "APP-REAS-NEW-0019",
     "GPRB-QA-2026-0079",
+    "GPRB-QA-2026-0107",
     "GPRB-QA-2026-0282",
     "GPRB-QA-2026-0470",
+    "GPRB-QA-2026-0598",
     "GPRB-QA-2026-0633",
     "GPRB-RD-2026-0014",
-    "GPRB-RD-2026-0025"
+    "GPRB-RD-2026-0025",
+    "GPRB-RD-2026-0761"
   ],
   "chats": {
     "8457854194": {
@@ -36,8 +39,16 @@
       "username": "",
       "active": true,
       "updated_at": "2026-12-12T12:08:46"
+    },
+    "-1005998412057": {
+      "id": "-1005998412057",
+      "type": "channel",
+      "title": "ExamVeda: constable prep",
+      "username": "examveda0",
+      "active": true,
+      "updated_at": "2026-12-15T20:46:55"
     }
   },
-  "last_update_id": 406954723,
+  "last_update_id": 406954724,
   "last_daily_post_slots": []
 }
