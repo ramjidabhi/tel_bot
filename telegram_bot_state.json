@@ -5,6 +5,7 @@
     "APP-GUJ-2026-0210",
     "APP-GUJ-2026-0275",
     "APP-GUJ-2026-0295",
+    "APP-GUJ-2026-0386",
     "APP-GUJ-2026-0423",
     "APP-GUJ-2026-0443",
     "APP-GUJ-2026-0751",
@@ -12,6 +13,7 @@
     "APP-MATH-2026-0402",
     "APP-MATH-2026-0481",
     "APP-MATH-2026-0659",
+    "APP-MATH-2026-0689",
     "APP-REAS-NEW-0019",
     "GPRB-QA-2026-0079",
     "GPRB-QA-2026-0107",
@@ -21,6 +23,7 @@
     "GPRB-QA-2026-0633",
     "GPRB-RD-2026-0014",
     "GPRB-RD-2026-0025",
+    "GPRB-RD-2026-0155",
     "GPRB-RD-2026-0761"
   ],
   "chats": {
@@ -50,5 +53,10 @@
     }
   },
   "last_update_id": 406954724,
-  "last_daily_post_slots": []
+  "last_daily_post_slots": [],
+  "recent_topics": [
+    "વ્યાકરણ રચના",
+    "ગણિત - સરેરાશ",
+    "કેલેન્ડર"
+  ]
 }
