@@ -60,13 +60,20 @@ def load_dotenv(env_path: str = DEFAULT_ENV_PATH) -> None:
 
 def load_state(state_path: str) -> dict:
     if not os.path.exists(state_path):
-        return {"posted_ids": [], "chats": {}, "last_update_id": 0, "last_daily_post_slots": []}
+        return {
+            "posted_ids": [],
+            "chats": {},
+            "last_update_id": 0,
+            "last_daily_post_slots": [],
+            "recent_topics": [],
+        }
     with open(state_path, "r", encoding="utf-8") as f:
         data = json.load(f)
     data.setdefault("posted_ids", [])
     data.setdefault("chats", {})
     data.setdefault("last_update_id", 0)
     data.setdefault("last_daily_post_slots", [])
+    data.setdefault("recent_topics", [])
     return data
 
 
@@ -156,14 +163,59 @@ def load_gujarati_questions(csv_dir: str) -> list[dict]:
 
 
 def pick_daily_questions(all_questions: list[dict], count: int, state: dict) -> list[dict]:
+    """Pick `count` questions from distinct sources and distinct topics, avoiding recent topics."""
     posted_set = set(state.get("posted_ids", []))
     available = [q for q in all_questions if q["id"] not in posted_set]
     if len(available) < count and all_questions:
-        # Cycle cleanly when all questions have been used
         state["posted_ids"] = []
         available = list(all_questions)
+
+    recent_topics = list(state.get("recent_topics", []))
+    recent_set = set(recent_topics)
+
     random.shuffle(available)
-    return available[:count]
+
+    picked: list[dict] = []
+    used_sources: set[str] = set()
+    used_topics: set[str] = set()
+
+    # Pass 1: Different source CSV AND different topic AND not in recent_topics
+    for q in available:
+        if len(picked) >= count:
+            break
+        if q["source"] not in used_sources and q["topic"] not in used_topics and q["topic"] not in recent_set:
+            picked.append(q)
+            used_sources.add(q["source"])
+            used_topics.add(q["topic"])
+
+    # Pass 2: Different source CSV AND different topic (allow recent_topics if needed)
+    if len(picked) < count:
+        for q in available:
+            if len(picked) >= count:
+                break
+            if q["id"] not in {p["id"] for p in picked} and q["source"] not in used_sources and q["topic"] not in used_topics:
+                picked.append(q)
+                used_sources.add(q["source"])
+                used_topics.add(q["topic"])
+
+    # Pass 3: Different topic (even if same source CSV)
+    if len(picked) < count:
+        for q in available:
+            if len(picked) >= count:
+                break
+            if q["id"] not in {p["id"] for p in picked} and q["topic"] not in used_topics:
+                picked.append(q)
+                used_topics.add(q["topic"])
+
+    # Pass 4: Fallback if fewer than `count` topics remain
+    if len(picked) < count:
+        for q in available:
+            if len(picked) >= count:
+                break
+            if q["id"] not in {p["id"] for p in picked}:
+                picked.append(q)
+
+    return picked
 
 
 # ---------------------------------------------------------------------------
@@ -385,6 +437,9 @@ def broadcast_quiz(
         posted = set(state.get("posted_ids", []))
         posted.update(q["id"] for q in questions)
         state["posted_ids"] = sorted(posted)
+        recent = list(state.get("recent_topics", []))
+        recent.extend(q["topic"] for q in questions if q.get("topic"))
+        state["recent_topics"] = recent[-12:]
 
     return sent_count, failed_count
 
